@@ -688,4 +688,36 @@ describe('Select', () => {
 
     expect(wrapper.querySelector('.arco-tag-content')).toHaveTextContent('aaa');
   });
+
+  it('only one tab stop, so Shift+Tab can leave the component', () => {
+    const expectTabStops = (
+      element: React.ReactElement,
+      viewTabIndex: number,
+      inputTabIndex: number,
+      tabStopCount: number
+    ) => {
+      const wrapper = render(element);
+      const view = wrapper.querySelector('.arco-select-view') as HTMLElement;
+      const input = wrapper.querySelector('input') as HTMLInputElement;
+      expect(view.tabIndex).toBe(viewTabIndex);
+      expect(input.tabIndex).toBe(inputTabIndex);
+      const tabStops = [view, input].filter(
+        (el) => el.tabIndex >= 0 && !(el as HTMLInputElement).disabled
+      );
+      expect(tabStops).toHaveLength(tabStopCount);
+      wrapper.unmount();
+    };
+    // Non-searchable: the view is the tab stop, the input is not.
+    expectTabStops(<Select options={OPTIONS} />, 0, -1, 1);
+    // Searchable: the input is the tab stop, the view is not.
+    expectTabStops(<Select showSearch options={OPTIONS} />, -1, 0, 1);
+    // Multiple (searchable by default): the input is the tab stop.
+    expectTabStops(<Select mode="multiple" options={OPTIONS} />, -1, 0, 1);
+    // Multiple without search: the view is the tab stop and the input is disabled.
+    expectTabStops(<Select mode="multiple" showSearch={false} options={OPTIONS} />, 0, 0, 1);
+    // Disabled: neither the view nor the input is a tab stop.
+    expectTabStops(<Select disabled options={OPTIONS} />, -1, -1, 0);
+    expectTabStops(<Select showSearch disabled options={OPTIONS} />, -1, 0, 0);
+    expectTabStops(<Select mode="multiple" disabled options={OPTIONS} />, -1, 0, 0);
+  });
 });
