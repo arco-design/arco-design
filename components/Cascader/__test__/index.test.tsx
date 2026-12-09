@@ -654,3 +654,37 @@ describe('fieldNames Cascader', () => {
     });
   });
 });
+
+describe('Cascader tab stop', () => {
+  it('only one tab stop, so Shift+Tab can leave the component', () => {
+    const expectTabStops = (
+      element: React.ReactElement,
+      viewTabIndex: number,
+      inputTabIndex: number,
+      tabStopCount: number
+    ) => {
+      const wrapper = render(element);
+      const view = wrapper.querySelector('.arco-cascader-view') as HTMLElement;
+      const input = wrapper.querySelector('input') as HTMLInputElement;
+      expect(view.tabIndex).toBe(viewTabIndex);
+      expect(input.tabIndex).toBe(inputTabIndex);
+      const tabStops = [view, input].filter(
+        (el) => el.tabIndex >= 0 && !(el as HTMLInputElement).disabled
+      );
+      expect(tabStops).toHaveLength(tabStopCount);
+      wrapper.unmount();
+    };
+    // Non-searchable: the view is the tab stop, the input is not.
+    expectTabStops(<Cascader options={options} />, 0, -1, 1);
+    // Searchable: the input is the tab stop, the view is not.
+    expectTabStops(<Cascader showSearch options={options} />, -1, 0, 1);
+    // Multiple (searchable by default): the input is the tab stop.
+    expectTabStops(<Cascader multiple options={options} />, -1, 0, 1);
+    // Multiple without search: the view is the tab stop and the input is disabled.
+    expectTabStops(<Cascader multiple showSearch={false} options={options} />, 0, 0, 1);
+    // Disabled: neither the view nor the input is a tab stop.
+    expectTabStops(<Cascader disabled options={options} />, -1, -1, 0);
+    expectTabStops(<Cascader showSearch disabled options={options} />, -1, 0, 0);
+    expectTabStops(<Cascader multiple disabled options={options} />, -1, 0, 0);
+  });
+});
