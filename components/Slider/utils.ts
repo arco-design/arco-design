@@ -3,8 +3,10 @@ import { plus, minus, times, divide } from 'number-precision';
 import { IntervalConfig } from './hooks/useInterval';
 
 export function getPrecision(val) {
-  const decimal = `${val}`.split('.')[1];
-  return (decimal && decimal.length) || 0;
+  // Small numbers stringify in scientific notation (1e-7, 1.5e-8), count the exponent as well
+  const [significand, exponent = '0'] = `${val}`.toLowerCase().split('e');
+  const decimal = significand.split('.')[1];
+  return Math.max(0, ((decimal && decimal.length) || 0) - Number(exponent));
 }
 
 export function formatPercent(val) {
