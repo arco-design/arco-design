@@ -22,6 +22,7 @@ import useMergeProps from '../_util/hooks/useMergeProps';
 import omit from '../_util/omit';
 import useSelectionRange from './useSelectionRange';
 import { getDecimal, Decimal } from './Decimal';
+import { getNumberPrecision } from './utils';
 
 // Value's auto change speed when user holds on plus or minus
 const AUTO_CHANGE_INTERVAL = 200;
@@ -78,9 +79,7 @@ function InputNumber(baseProps: InputNumberProps, ref) {
   const mergedSize = size || ctxSize;
   const mergedPrecision = (() => {
     if (isNumber(precision)) {
-      const decimal = `${step}`.split('.')[1];
-      const stepPrecision = (decimal && decimal.length) || 0;
-      return Math.max(stepPrecision, precision);
+      return Math.max(getNumberPrecision(step), precision);
     }
     return null;
   })();
