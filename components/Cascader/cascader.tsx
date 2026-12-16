@@ -476,6 +476,8 @@ function Cascader<T extends OptionProps>(baseProps: CascaderProps<T>, ref) {
           e.preventDefault();
         }
         if (keyCode === Tab.code && popupVisible) {
+          // Tab and Shift+Tab both close the popup; Shift+Tab must not
+          // trap focus inside the component (#1434).
           handleVisibleChange(false);
         }
         props.onKeyDown?.(e);

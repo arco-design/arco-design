@@ -67,6 +67,35 @@ describe('Select', () => {
     expect(wrapper.find('.arco-tag')).toHaveLength(0);
   });
 
+  it('Shift+Tab closes the popup for a searchable Select (#1434)', async () => {
+    const onVisibleChange = jest.fn();
+    wrapper = render(
+      <Select showSearch popupVisible options={OPTIONS} onVisibleChange={onVisibleChange} />
+    );
+    const eleInput = wrapper.querySelector('input');
+    fireEvent.keyDown(eleInput, { key: Tab.key, keyCode: Tab.code, shiftKey: true });
+    expect(onVisibleChange).toHaveBeenCalledWith(false);
+  });
+
+  it('Tab closes the popup for a searchable Select', async () => {
+    const onVisibleChange = jest.fn();
+    wrapper = render(
+      <Select showSearch popupVisible options={OPTIONS} onVisibleChange={onVisibleChange} />
+    );
+    const eleInput = wrapper.querySelector('input');
+    fireEvent.keyDown(eleInput, { key: Tab.key, keyCode: Tab.code });
+    expect(onVisibleChange).toHaveBeenCalledWith(false);
+  });
+
+  it('Shift+Tab does not pull focus back into the search input (#1434)', async () => {
+    wrapper = render(<Select showSearch options={OPTIONS} />);
+    const eleInput = wrapper.querySelector('input') as HTMLElement;
+    const eleRoot = wrapper.querySelector('.arco-select') as HTMLElement;
+    fireEvent.keyDown(eleInput, { key: Tab.key, keyCode: Tab.code, shiftKey: true });
+    fireEvent.focus(eleRoot);
+    expect(document.activeElement).not.toBe(eleInput);
+  });
+
   it('OptGroup works', async () => {
     wrapper = render(
       <Select popupVisible options={[1, 2, 3]}>

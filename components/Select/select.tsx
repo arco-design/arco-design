@@ -541,6 +541,11 @@ function Select(baseProps: SelectProps, ref) {
         () => tryUpdatePopupVisible(false),
       ],
       [
+        // Shift+Tab 往回切换焦点时也要关闭弹出框，否则焦点会被困在组件内
+        { code: Tab.code, shift: true },
+        () => tryUpdatePopupVisible(false),
+      ],
+      [
         ArrowUp.code,
         () => {
           if (popupVisible) {
