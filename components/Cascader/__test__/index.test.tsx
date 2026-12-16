@@ -62,6 +62,19 @@ describe('Cascader basic test', () => {
     expect(onKeyDown).toHaveBeenCalled();
   });
 
+  it('Shift+Tab closes the popup for a searchable Cascader (#1434)', () => {
+    const mockFn = jest.fn();
+    const wrapper = mountCascader(
+      <Cascader options={options} showSearch popupVisible onVisibleChange={mockFn} />
+    );
+    fireEvent.keyDown(wrapper.querySelector('input') as HTMLElement, {
+      key: 'Tab',
+      keyCode: 9,
+      shiftKey: true,
+    });
+    expect(mockFn).toHaveBeenCalledWith(false);
+  });
+
   it('select correctly', async () => {
     const mockChange = jest.fn();
     const mockFn = jest.fn();

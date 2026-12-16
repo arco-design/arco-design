@@ -25,7 +25,7 @@ import include from '../_util/include';
 import useForceUpdate from '../_util/hooks/useForceUpdate';
 import usePersistCallback from '../_util/hooks/usePersistCallback';
 import IconHover from './icon-hover';
-import { Backspace, Enter } from '../_util/keycode';
+import { Backspace, Enter, Tab } from '../_util/keycode';
 import fillNBSP from '../_util/fillNBSP';
 import Tag from '../Tag';
 import Popover, { PopoverProps } from '../Popover';
@@ -263,6 +263,10 @@ const CoreSelectView = React.forwardRef(
     // refs
     const refInput = useRef(null);
     const refWrapper = useRef(null);
+    // Direction of the last Tab keydown. A FocusEvent carries no
+    // modifier keys, so the wrapper onFocus needs this to tell a
+    // forward Tab into the component from a backward Shift+Tab out of it.
+    const refTabDirection = useRef<'forward' | 'backward' | null>(null);
 
     // state
     const { size: ctxSize, getPrefixCls } = useContext(ConfigContext);
@@ -316,13 +320,23 @@ const CoreSelectView = React.forwardRef(
     };
 
     const tryTriggerKeyDown = (event) => {
-      // The keyboard event at this time should be triggered by the input element, ignoring the bubbling up keyboard event
+      const keyCode = event.keyCode || event.which;
+
+      if (keyCode === Tab.code) {
+        refTabDirection.current = event.shiftKey ? 'backward' : 'forward';
+      }
+
       if (canFocusInput && event.currentTarget === refWrapper.current) {
-        return;
+        // This event bubbled up from the search input, whose own handler
+        // already forwarded it to the parent. Only forward Tab/Shift+Tab
+        // that originate on the wrapper itself, so focus can leave the
+        // component backwards instead of being trapped in the input (#1434).
+        if (event.target !== refWrapper.current || keyCode !== Tab.code) {
+          return;
+        }
       }
 
       // Prevent the default behavior of the browser when pressing Enter, to avoid submit event in <form>
-      const keyCode = event.keyCode || event.which;
       if (keyCode === Enter.code) {
         event.preventDefault();
       }
@@ -746,12 +760,16 @@ const CoreSelectView = React.forwardRef(
         onFocus={(event) => {
           if (!disabled && !dragToSort) {
             // Focus on the input, otherwise you need to press the Tab key twice to focus on the input box
-            if (canFocusInput) {
+            // A backward Shift+Tab landing here means the user is leaving
+            // the component: keep focus on the wrapper instead of pulling
+            // it back into the input, otherwise focus is trapped (#1434).
+            if (canFocusInput && refTabDirection.current !== 'backward') {
               refInput.current && refInput.current.focus();
             } else {
               tryTriggerFocusChange('focus', event);
             }
           }
+          refTabDirection.current = null;
         }}
         onBlur={(event) => tryTriggerFocusChange('blur', event)}
       >

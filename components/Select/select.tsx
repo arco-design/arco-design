@@ -17,7 +17,7 @@ import OptGroup from './opt-group';
 import Option from './option';
 import ResizeObserver from '../_util/resizeObserver';
 import { isArray, isFunction, isObject } from '../_util/is';
-import getHotkeyHandler from '../_util/getHotkeyHandler';
+import getHotkeyHandler, { Key } from '../_util/getHotkeyHandler';
 import warning from '../_util/warning';
 import {
   OptionProps,
@@ -522,7 +522,7 @@ function Select(baseProps: SelectProps, ref) {
 
   // 注册快捷键
   const hotkeyHandler = getHotkeyHandler(
-    new Map([
+    new Map<Key | number, () => void | false>([
       [Esc.code, () => tryUpdatePopupVisible(false)],
       [
         Enter.code,
@@ -538,6 +538,11 @@ function Select(baseProps: SelectProps, ref) {
       [
         Tab.code,
         // 按tab键切换，关闭开启的弹出框
+        () => tryUpdatePopupVisible(false),
+      ],
+      [
+        // Shift+Tab 往回切换焦点时也要关闭弹出框，否则焦点会被困在组件内
+        { code: Tab.code, shift: true },
         () => tryUpdatePopupVisible(false),
       ],
       [
