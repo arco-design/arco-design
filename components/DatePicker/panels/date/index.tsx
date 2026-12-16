@@ -265,7 +265,7 @@ function DatePicker(props: InnerDatePickerProps & PrivateCType) {
             {...headerOperations}
             icons={icons}
             prefixCls={getPrefixCls('picker')}
-            value={pageShowDate}
+            value={dayjsLocale ? pageShowDate.clone().locale(dayjsLocale) : pageShowDate}
             mode={panelMode}
             onChangePanel={onChangePanel}
             rtl={rtl}
