@@ -26,6 +26,7 @@ const defaultProps: CalendarProps = {
 
 function Calendar(baseProps: CalendarProps) {
   const { getPrefixCls, locale: globalLocale, componentConfig, rtl } = useContext(ConfigContext);
+  const { dayjsLocale } = globalLocale;
   const props = useMergeProps<CalendarProps>(baseProps, defaultProps, componentConfig?.Calendar);
   const {
     style,
@@ -144,7 +145,9 @@ function Calendar(baseProps: CalendarProps) {
     prefixCls,
     changePageShowDate,
     headerValueFormat,
-    mergedPageShowDate,
+    mergedPageShowDate: dayjsLocale
+      ? mergedPageShowDate.clone().locale(dayjsLocale)
+      : mergedPageShowDate,
     modes,
     innerMode,
     panelOperations,
