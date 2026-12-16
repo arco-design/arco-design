@@ -1,3 +1,11 @@
+## 2.66.20
+
+2026-12-16
+
+### 🐛 BugFix
+
+- Fix panel header month formatting not applying `dayjsLocale`, which caused English month names in non-English locales.([#3228](https://github.com/arco-design/arco-design/pull/3228))
+
 ## 2.66.19
 
 2026-11-26

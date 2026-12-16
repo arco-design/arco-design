@@ -2,6 +2,18 @@
 changelog: true
 ---
 
+## 2.66.20
+
+2026-12-16
+
+### 🆕 功能升级
+
+- 新增印地语（`hi-IN`）国际化语言包。([#3228](https://github.com/arco-design/arco-design/pull/3228))
+
+### 🐛 问题修复
+
+- 修复面板头部月份格式化未应用 `dayjsLocale` 导致部分语言显示英文月份的问题。([#3228](https://github.com/arco-design/arco-design/pull/3228))
+
 ## 2.66.19
 
 2026-11-26

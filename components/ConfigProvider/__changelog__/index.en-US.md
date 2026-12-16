@@ -1,3 +1,11 @@
+## 2.66.20
+
+2026-12-16
+
+### 🆕 Feature
+
+- Add Hindi (`hi-IN`) locale support.([#3228](https://github.com/arco-design/arco-design/pull/3228))
+
 ## 2.61.0
 
 2024-03-15
