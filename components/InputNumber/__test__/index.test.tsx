@@ -147,6 +147,15 @@ describe('InputNumber ', () => {
     expect(getInputValue(wrapper3, 2)).toBe('6.124');
   });
 
+  it('props precision keeps the decimals of a step in scientific notation', () => {
+    // String(1e-8) is '1e-8', which has no '.' but needs 8 decimal places
+    const wrapper = render(<InputNumber defaultValue={0} step={0.00000001} precision={2} />);
+    expect(getInputValue(wrapper, 0)).toBe('0.00000000');
+
+    fireEvent.keyDown(wrapper.find('input')[0], { keyCode: ArrowUp.code });
+    expect(getInputValue(wrapper, 0)).toBe('0.00000001');
+  });
+
   describe('formatter', () => {
     it('formatter on default', () => {
       const wrapper = render(

@@ -129,6 +129,27 @@ describe('Slider ', () => {
     expect(component.find('.arco-slider-button:last-child')[0].style.left).toEqual('9%');
   });
 
+  it('step slider with a step in scientific notation', () => {
+    // String(1e-7) is '1e-7', which has no '.' but needs 7 decimal places
+    const component = render(
+      <Slider
+        min={0}
+        max={0.000001}
+        marks={{
+          0: '0',
+          0.0000005: '0.5',
+          0.000001: '1',
+        }}
+        step={0.0000001}
+      />
+    );
+
+    act(() => {
+      fireEvent.mouseDown(component.find('.arco-slider-dot')[1]);
+    });
+    expect(component.find('.arco-slider-button:last-child')[0].style.left).toEqual('50%');
+  });
+
   it('disabled slider', () => {
     const component = render(
       <Slider
