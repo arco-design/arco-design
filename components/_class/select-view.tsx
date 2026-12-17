@@ -737,7 +737,7 @@ const CoreSelectView = React.forwardRef(
         {...include(rest, ['onClick', 'onMouseEnter', 'onMouseLeave'])}
         {...htmlDataAttributes}
         ref={refWrapper}
-        tabIndex={disabled ? -1 : 0}
+        tabIndex={disabled || canFocusInput ? -1 : 0}
         id={id}
         style={style}
         className={classNameStr}
