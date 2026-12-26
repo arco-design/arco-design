@@ -166,4 +166,11 @@ export default {
     originalSize: 'Orjinal Boyut',
   },
   Form: DefaultValidateMessage,
+  ColorPicker: {
+    history: 'Geçmiş renkler',
+    preset: 'Hazır renkler',
+    empty: 'Boş',
+    singleColor: 'Tek renk',
+    gradientColor: 'Gradyan renkler',
+  },
 };
