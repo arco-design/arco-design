@@ -1,6 +1,7 @@
 import React, { ReactNode, useContext, useMemo, useState } from 'react';
 import { ControlBar } from './control-bar';
 import { ConfigContext } from '../ConfigProvider';
+import enUS from '../locale/en-US';
 import { Palette } from './palette';
 import Radio from '../Radio';
 import Select from '../Select';
@@ -66,6 +67,8 @@ export const Panel: React.FC<PanelProps> = ({
 }) => {
   const { getPrefixCls, locale } = useContext(ConfigContext);
   const prefixCls = getPrefixCls('color-picker');
+  // Not every locale translates ColorPicker yet, fall back to English for those.
+  const colorPickerLocale = locale.ColorPicker || enUS.ColorPicker;
   const [format, setFormat] = useState<'hex' | 'rgb'>('hex');
   const history = useMemo(() => {
     const set = new Set(historyColors ?? []);
@@ -93,8 +96,8 @@ export const Panel: React.FC<PanelProps> = ({
         value={activeMode}
         onChange={onActiveModeChange}
       >
-        <Radio value={ColorPickerMode.Single}>{locale.ColorPicker.singleColor}</Radio>
-        <Radio value={ColorPickerMode.Gradient}>{locale.ColorPicker.gradientColor}</Radio>
+        <Radio value={ColorPickerMode.Single}>{colorPickerLocale.singleColor}</Radio>
+        <Radio value={ColorPickerMode.Gradient}>{colorPickerLocale.gradientColor}</Radio>
       </RadioGroup>
     );
   };
@@ -216,12 +219,12 @@ export const Panel: React.FC<PanelProps> = ({
     if (showHistory) {
       return (
         <div className={`${prefixCls}-colors-section`}>
-          <div className={`${prefixCls}-colors-text`}>{locale.ColorPicker.history}</div>
+          <div className={`${prefixCls}-colors-text`}>{colorPickerLocale.history}</div>
           <div className={`${prefixCls}-colors-wrapper`}>
             {history?.length ? (
               <div className={`${prefixCls}-colors-list`}>{history.map(renderColorBlock)}</div>
             ) : (
-              <span className={`${prefixCls}-colors-empty`}>{locale.ColorPicker.empty}</span>
+              <span className={`${prefixCls}-colors-empty`}>{colorPickerLocale.empty}</span>
             )}
           </div>
         </div>
@@ -237,7 +240,7 @@ export const Panel: React.FC<PanelProps> = ({
     if (showPreset) {
       return (
         <div className={`${prefixCls}-colors-section`}>
-          <div className={`${prefixCls}-colors-text`}>{locale.ColorPicker.preset}</div>
+          <div className={`${prefixCls}-colors-text`}>{colorPickerLocale.preset}</div>
           <div className={`${prefixCls}-colors-wrapper`}>
             <div className={`${prefixCls}-colors-list`}>{presetColors?.map(renderColorBlock)}</div>
           </div>
