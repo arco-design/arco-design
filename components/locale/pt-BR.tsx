@@ -75,7 +75,7 @@ export default {
       date: 'Selecione data',
       week: 'Selecione semana',
       month: 'Escolher mês',
-      year: ' Escolher ano',
+      year: 'Escolher ano',
       quarter: 'Escolher trimestre',
     },
     placeholders: {
@@ -122,7 +122,7 @@ export default {
     okText: 'OK',
     resetText: 'Resetar',
     sortAscend: 'Clique para classificar em ordem crescente',
-    sortDescend: 'Clique para classificar decrescente',
+    sortDescend: 'Clique para classificar em ordem decrescente',
     cancelSort: 'Clique para cancelar a classificação',
   },
   TimePicker: {
@@ -143,7 +143,7 @@ export default {
     upload: 'Carregar',
     preview: 'Visualizar',
     drag: 'Clique ou arraste o arquivo para esta área para fazer upload',
-    dragHover: 'Liberar para fazer upload',
+    dragHover: 'Solte para fazer upload',
     error: 'Erro ao carregar',
   },
 
@@ -151,8 +151,8 @@ export default {
     copy: 'Copiar',
     copied: 'Copiado',
     edit: 'Editar',
-    fold: 'dobrar',
-    unfold: 'Desdobrar',
+    fold: 'Recolher',
+    unfold: 'Expandir',
   },
   Transfer: {
     resetText: 'Resetar',
@@ -164,5 +164,60 @@ export default {
     zoomIn: 'Ampliar',
     zoomOut: 'Afastar',
     originalSize: 'Tamanho original',
+  },
+  Form: {
+    validateMessages: {
+      required: '#{field} é obrigatório',
+      type: {
+        string: '#{field} não é um texto válido',
+        number: '#{field} não é um número válido',
+        boolean: '#{field} não é um valor booleano válido',
+        array: '#{field} não é uma lista válida',
+        object: '#{field} não é um objeto válido',
+        url: '#{field} não é uma URL válida',
+        email: '#{field} não é um e-mail válido',
+        ip: '#{field} não é um endereço IP válido',
+      },
+      number: {
+        min: '`#{value}` é menor que o mínimo `#{min}`',
+        max: '`#{value}` é maior que o máximo `#{max}`',
+        equal: '`#{value}` não é igual a `#{equal}`',
+        range: '`#{value}` não está no intervalo `#{min} ~ #{max}`',
+        positive: '`#{value}` não é um número positivo',
+        negative: '`#{value}` não é um número negativo',
+      },
+      array: {
+        length: 'A quantidade de itens de `#{field}` não é igual a #{length}',
+        minLength: '`#{field}` deve ter no mínimo #{minLength} item(ns)',
+        maxLength: '`#{field}` deve ter no máximo #{maxLength} item(ns)',
+        includes: '#{field} não contém #{includes}',
+        deepEqual: '#{field} não é igual a #{deepEqual}',
+        empty: '`#{field}` não é uma lista vazia',
+      },
+      string: {
+        minLength: 'Deve ter no mínimo #{minLength} caractere(s)',
+        maxLength: 'Deve ter no máximo #{maxLength} caractere(s)',
+        length: 'Deve ter exatamente #{length} caractere(s)',
+        match: '`#{value}` não corresponde ao padrão #{pattern}',
+        uppercase: '`#{value}` deve estar todo em letras maiúsculas',
+        lowercase: '`#{value}` deve estar todo em letras minúsculas',
+      },
+      object: {
+        deepEqual: '`#{field}` não é igual ao valor esperado',
+        hasKeys: '`#{field}` não contém os campos obrigatórios',
+        empty: '`#{field}` não é um objeto vazio',
+      },
+      boolean: {
+        true: 'O valor esperado é `true`',
+        false: 'O valor esperado é `false`',
+      },
+    },
+  },
+  ColorPicker: {
+    history: 'Cores recentes',
+    preset: 'Cores predefinidas',
+    empty: 'Vazio',
+    singleColor: 'Cor única',
+    gradientColor: 'Gradiente',
   },
 };
