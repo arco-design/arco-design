@@ -117,7 +117,9 @@ function useInterval(props: {
       if (allConfigs[prevIndex]) {
         config.beginOffset = allConfigs[prevIndex].endOffset;
       }
-      config.endOffset = Math.min(1, config.beginOffset + config.width);
+      // 避免浮点数累加误差导致最后一个区间无法覆盖滑轨终点
+      config.endOffset =
+        index === markIntervals.length - 1 ? 1 : Math.min(1, config.beginOffset + config.width);
       allConfigs.push(config);
     });
 
