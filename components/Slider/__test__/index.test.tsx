@@ -191,6 +191,28 @@ describe('Slider ', () => {
     }, 200);
   });
 
+  it('reaches the maximum when dragging across six equal intervals', () => {
+    const onChange = jest.fn();
+    const component = render(
+      <Slider
+        max={6}
+        marks={{ 1: '1', 2: '2', 3: '3', 4: '4', 5: '5' }}
+        getIntervalConfig={() => ({ step: 1 })}
+        onChange={onChange}
+      />
+    );
+    const road = component.find('.arco-slider-road')[0];
+    const button = component.find('.arco-slider-button')[0];
+    jest.spyOn(road, 'getBoundingClientRect').mockReturnValue({ left: 0, width: 600 } as DOMRect);
+
+    fireEvent.mouseDown(button);
+    fireEvent.mouseMove(window, { clientX: 600 });
+    fireEvent.mouseUp(window);
+
+    expect(onChange).toHaveBeenCalledWith(6);
+    expect(button.style.left).toBe('100%');
+  });
+
   it('should button onMoving/onMoveEnd/onMoveBegin event been called', (done) => {
     const map: {
       [key: string]: any;
